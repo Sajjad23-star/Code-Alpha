@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap');
+
+@theme {
+  --color-accent-gold: #d4af37;
+  --color-accent-gold-light: #f1d592;
+  --color-accent-gold-dark: #aa8a2e;
+
+  --font-serif: "Playfair Display", serif;
+  --font-sans: Inter, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-[#FCFAF7] text-[#1a1a1a] font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .serif {
+    @apply font-serif font-black tracking-tight;
+  }
+}
+
+@layer components {
+  .btn-premium {
+    @apply inline-block px-10 py-4 bg-accent-gold text-white font-bold uppercase tracking-widest text-xs transition-all duration-500 hover:bg-accent-gold-dark hover:-translate-y-1 hover:shadow-xl;
+  }
+
+  .btn-outline {
+    @apply inline-block px-10 py-4 border border-accent-gold text-accent-gold font-bold uppercase tracking-widest text-xs transition-all duration-500 hover:bg-accent-gold hover:text-white;
+  }
+
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-sm;
+  }
+
+  .reveal {
+    @apply opacity-0 translate-y-8 animate-[fadeInUp_1s_ease-out_forwards];
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
